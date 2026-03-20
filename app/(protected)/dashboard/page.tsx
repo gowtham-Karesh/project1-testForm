@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import type { Test } from '@/types/database'
+import DeleteTestButton from './DeleteTestButton'
 
 function CreatedTestCard({ test }: { test: Test }) {
   return (
@@ -13,15 +14,26 @@ function CreatedTestCard({ test }: { test: Test }) {
           {new Date(test.created_at).toLocaleDateString()}
         </p>
       </div>
-      <span
-        className={
-          test.is_published
-            ? 'text-xs font-medium px-2.5 py-1 rounded-full bg-green-100 text-green-700'
-            : 'text-xs font-medium px-2.5 py-1 rounded-full bg-gray-100 text-gray-600'
-        }
-      >
-        {test.is_published ? 'Published' : 'Draft'}
-      </span>
+      <div className="flex items-center gap-2">
+        <span
+          className={
+            test.is_published
+              ? 'text-xs font-medium px-2.5 py-1 rounded-full bg-green-100 text-green-700'
+              : 'text-xs font-medium px-2.5 py-1 rounded-full bg-gray-100 text-gray-600'
+          }
+        >
+          {test.is_published ? 'Published' : 'Draft'}
+        </span>
+        {test.is_published && (
+          <Link
+            href={`/take-test/${test.id}`}
+            className="text-sm bg-blue-600 text-white px-3 py-1.5 rounded-lg hover:bg-blue-700 transition-colors"
+          >
+            Take Test
+          </Link>
+        )}
+        <DeleteTestButton testId={test.id} />
+      </div>
     </li>
   )
 }
