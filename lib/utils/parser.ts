@@ -87,7 +87,7 @@ function validateAndBuild(rows: RawRow[]): ParsedQuestion[] {
 
     if (group.length < 2) {
       throw new Error(
-        `Question "${questionText}" has fewer than 2 options (found ${group.length}).`
+        `Question "${questionText}" must have at least 2 options (found ${group.length}).`
       )
     }
 
@@ -99,17 +99,15 @@ function validateAndBuild(rows: RawRow[]): ParsedQuestion[] {
 
     const correctCount = options.filter((o) => o.is_correct).length
 
-    if (type === 'radio' && correctCount > 1) {
+    if (type === 'radio' && correctCount !== 1) {
       throw new Error(
-        `Radio question "${questionText}" has ${correctCount} correct options. ` +
-          `Radio questions must have exactly one correct option.`
+        `Radio question "${questionText}" must have exactly 1 correct option (found ${correctCount}).`
       )
     }
 
     if (type === 'checkbox' && correctCount === 0) {
       throw new Error(
-        `Checkbox question "${questionText}" has no correct options. ` +
-          `Checkbox questions must have at least one correct option.`
+        `Checkbox question "${questionText}" must have at least 1 correct option.`
       )
     }
 

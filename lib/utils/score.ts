@@ -1,4 +1,4 @@
-import type { QuestionWithOptions, SessionAnswer } from '@/types/database'
+import type { QuestionWithOptions } from '@/types/database'
 
 /**
  * Calculates the number of correctly answered questions.
@@ -6,23 +6,17 @@ import type { QuestionWithOptions, SessionAnswer } from '@/types/database'
  * - radio: correct when exactly one option is selected and that option's is_correct is true
  * - checkbox: correct when the set of selected_option_ids exactly matches the set of correct option IDs
  *
+ * @param answers Map of question_id → selected option IDs
  * @returns count of correct answers (integer)
  */
 export function calculateScore(
   questions: QuestionWithOptions[],
-  answers: SessionAnswer[]
+  answers: Map<string, string[]>
 ): number {
   let score = 0
 
   for (const question of questions) {
-    const answer = answers.find((a) => a.question_id === question.id)
-
-    // No answer submitted for this question — count as wrong
-    if (!answer) {
-      continue
-    }
-
-    const selected = answer.selected_option_ids
+    const selected = answers.get(question.id) ?? []
 
     if (question.type === 'radio') {
       // Exactly one option selected and it must be correct

@@ -59,11 +59,7 @@ export default function TakeTestClient({ session, questions, timeLimitMinutes }:
       await supabase.from('session_answers').insert(answersToInsert)
 
       // Calculate score
-      const sessionAnswers: SessionAnswer[] = answersToInsert.map((a, i) => ({
-        ...a,
-        id: String(i), // placeholder id for scoring
-      }))
-      const score = calculateScore(questions, sessionAnswers)
+      const score = calculateScore(questions, answers)
 
       // Update test_session
       await supabase
